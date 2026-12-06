@@ -9,7 +9,7 @@ description = "Standalone Python MCP server for PyDebugBridge."
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
-  "mcp>=1.26.0",
+  "mcp>=1.26.0,<2",
 ]
 
 [project.optional-dependencies]
