@@ -4,12 +4,12 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pydebug-mcp"
-version = "1.0.0"
+version = "1.0.1"
 description = "Standalone Python MCP server for PyDebugBridge."
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
-  "mcp>=1.26.0,<2",
+  "mcp>=2.0.0,<3",
 ]
 
 [project.optional-dependencies]

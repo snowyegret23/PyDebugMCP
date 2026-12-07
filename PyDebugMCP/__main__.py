@@ -4,8 +4,7 @@ import argparse
 import sys
 import traceback
 
-from .config import DEFAULT_MCP_HOST, DEFAULT_MCP_PATH, DEFAULT_MCP_PORT
-from .server import mcp
+from .server import CONFIG, mcp
 
 
 def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
@@ -18,19 +17,19 @@ def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     )
     parser.add_argument(
         "--host",
-        default=DEFAULT_MCP_HOST,
-        help=f"Host for streamable-http transport. Default is {DEFAULT_MCP_HOST}.",
+        default=CONFIG.host,
+        help=f"Host for streamable-http transport. Default is {CONFIG.host}.",
     )
     parser.add_argument(
         "--port",
         type=int,
-        default=DEFAULT_MCP_PORT,
-        help=f"Port for streamable-http transport. Default is {DEFAULT_MCP_PORT}.",
+        default=CONFIG.port,
+        help=f"Port for streamable-http transport. Default is {CONFIG.port}.",
     )
     parser.add_argument(
         "--path",
-        default=DEFAULT_MCP_PATH,
-        help=f"HTTP path for streamable-http transport. Default is {DEFAULT_MCP_PATH}.",
+        default=CONFIG.path,
+        help=f"HTTP path for streamable-http transport. Default is {CONFIG.path}.",
     )
     args = parser.parse_args(argv)
 
@@ -52,13 +51,16 @@ def _wait_for_exit(exc: BaseException) -> None:
 def main(argv: list[str] | None = None) -> None:
     args = _parse_args(argv)
 
-    if args.transport == "streamable-http":
-        mcp.settings.host = args.host
-        mcp.settings.port = args.port
-        mcp.settings.streamable_http_path = args.path if args.path.startswith("/") else f"/{args.path}"
-
     try:
-        mcp.run(transport=args.transport)
+        if args.transport == "stdio":
+            mcp.run(transport="stdio")
+        else:
+            mcp.run(
+                transport="streamable-http",
+                host=args.host,
+                port=args.port,
+                streamable_http_path=args.path if args.path.startswith("/") else f"/{args.path}",
+            )
     except KeyboardInterrupt:
         return
     except BaseException as exc:
