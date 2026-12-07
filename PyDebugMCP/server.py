@@ -3,7 +3,7 @@ from __future__ import annotations
 import logging
 from typing import Any
 
-from mcp.server.fastmcp import FastMCP
+from mcp.server.mcpserver import MCPServer
 
 from .bridge_client import PyDebugBridgeClient
 from .bridge_info import get_bridge_info_candidates, load_bridge_connection_info
@@ -14,11 +14,7 @@ CONFIG = ServerConfig.from_env()
 logging.basicConfig(level=getattr(logging, CONFIG.log_level, logging.INFO))
 logger = logging.getLogger("pydebug_mcp")
 
-mcp = FastMCP(CONFIG.name)
-mcp.settings.host = CONFIG.host
-mcp.settings.port = CONFIG.port
-mcp.settings.streamable_http_path = CONFIG.path
-mcp.settings.log_level = CONFIG.log_level
+mcp = MCPServer(CONFIG.name, log_level=CONFIG.log_level)
 
 _bridge_client = PyDebugBridgeClient(timeout_sec=CONFIG.bridge_timeout_sec)
 

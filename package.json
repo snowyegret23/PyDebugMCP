@@ -2,7 +2,7 @@
   "name": "pydebug-bridge",
   "displayName": "PyDebugBridge",
   "description": "Expose live Python debug snapshots from VS Code to AI clients through PyDebugMCP.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "publisher": "snowyegret",
   "repository": {

@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - 'PyDebugMCP/**'
+      - 'tests/**'
       - 'pyproject.toml'
       - 'scripts/build-windows-exe.ps1'
       - '.github/workflows/release.yml'
@@ -28,8 +29,14 @@ jobs:
           python -m pip install .
       - name: Build Python package
         run: python -m build
+      - name: Test MCP transports
+        run: python -m unittest discover -s tests -v
       - name: Check source startup
         run: python -m PyDebugMCP --help
       - name: Build Windows executable and check startup
         shell: pwsh
         run: ./scripts/build-windows-exe.ps1 -Name PyDebugMCP_PR
+      - name: Test frozen MCP stdio transport
+        env:
+          PYDEBUG_TEST_EXE: pyinstaller-dist/PyDebugMCP_PR.exe
+        run: python -m unittest discover -s tests -v
